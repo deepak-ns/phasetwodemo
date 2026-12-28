@@ -1,5 +1,2 @@
-def run_admin_command(cmd: str) -> str:
-    """VULNERABLE: exec() on user-controlled input."""
-    # DANGEROUS: executes arbitrary Python
-    exec(cmd)
-    return "done"
+def check_host(host):
+    return subprocess.run("ping -c 1 " + host, shell=True, capture_output=True)
